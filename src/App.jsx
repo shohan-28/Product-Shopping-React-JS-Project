@@ -3,13 +3,28 @@ import './App.css'
 import Header from './components/Header/Header'
 import Shop from './components/Shop/Shop'
 
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Review from './components/Review/Review';
+import Inventory from './components/Inventory/Inventory';
+
 function App() {
  
 
   return (
     <>
-      <Header></Header>
-      <Shop></Shop>
+
+    <BrowserRouter>
+      <Header />
+      <Routes>
+        <Route path="/Shop" element={<Shop />} />
+
+        <Route path="/Review" element={<Review />} />
+        <Route path="/Inventory" element={<Inventory/>} />
+      </Routes>
+
+      
+    </BrowserRouter>
+    
       
     </>
   )

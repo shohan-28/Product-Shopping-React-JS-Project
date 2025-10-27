@@ -9,17 +9,19 @@ const Product = (props) => {
 
     return (
         <>
-            <div className='flex border-b-gray-300 border-b-2 space-x-2 space-y-2'>
+            <div className='flex w-full space-x-2 space-y-0 shadow-md'>
                 <div className='h-[300px] w-[350px]  '>
                     <img src={img} alt="" className='h-full w-full'/>
                 </div>
 
                 <div className='space-y-5 '>
-                    <h3 className='text-black font-bold text-xl'>{name}</h3>
+                    <h3 className='text-black font-bold text-xl pt-8'>{name}</h3>
                     <p className='text-lg'>By: {seller}</p>
                     <p className='text-red-500 text-2xl'>${price}</p>
                     <p className='text-lg'>Only {stock} Left in Stock - Order Soon</p>
-                    <button className='h-[40px] w-[150px] text-base bg-gradient-to-r from-orange-200 to-red-400 rounded-md cursor-pointer'><FontAwesomeIcon icon={faCartShopping} /> Add To Card</button>
+                    <button
+                    onClick={()=>props.handleAddProduct(props.TotalProduct)}
+                    className='h-[40px] w-[150px] text-base bg-gradient-to-r from-orange-200 to-red-400 rounded-md cursor-pointer active:opacity-70 active:scale-95 transition duration-150'><FontAwesomeIcon icon={faCartShopping} /> Add To Cart</button>
                 </div>
             </div>
         </>
