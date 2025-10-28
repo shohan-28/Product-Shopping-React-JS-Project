@@ -6,6 +6,8 @@ import Shop from './components/Shop/Shop'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Review from './components/Review/Review';
 import Inventory from './components/Inventory/Inventory';
+import ProductDetail from './components/ProductDetail/ProductDetail';
+import NotFound from './components/NotFound/NotFound';
 
 function App() {
  
@@ -20,6 +22,9 @@ function App() {
 
         <Route path="/Review" element={<Review />} />
         <Route path="/Inventory" element={<Inventory/>} />
+        <Route path="/ProductCart/:ProductId" element={<ProductDetail/>} />
+        
+        <Route path='*' element={<NotFound />} />
       </Routes>
 
       

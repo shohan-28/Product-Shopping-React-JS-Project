@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import fakeData from "../../fakeData/products.json";
 import Product from '../Product/Product';
+import { addToDb } from '../../utilities/fakedb';
 
 const Shop = () => {
     const TenData = fakeData.slice(0, 10);
@@ -13,6 +14,9 @@ const Shop = () => {
 
         setCart(newCart);
 
+        let sameProduct = newCart.filter (pd => pd.id == product.id);
+        let count = sameProduct.length;
+        addToDb(product.id , count);
        
 
     }
@@ -25,6 +29,8 @@ const Shop = () => {
             ShippingPrice = 5;
         }
 
+        
+
 
     return (
         <>
@@ -32,6 +38,7 @@ const Shop = () => {
                 <div className='w-full space-y-4 '>
                     {
                         products.map(p => <Product
+                            ShowAddToCard = {true}
                             handleAddProduct={handleAddProduct}
                             TotalProduct={p}
                         ></Product>)
